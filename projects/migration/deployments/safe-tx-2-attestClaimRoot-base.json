@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "chainId": "8453",
+  "createdAt": 1798465230000,
+  "meta": {
+    "name": "2. attestClaimRoot (Base)",
+    "description": "MigrationVault.attestClaimRoot: only after commitRoot is executed and verified on Robinhood Chain. Starts the 24h release delay.",
+    "txBuilderVersion": "1.18.0",
+    "createdFromSafeAddress": "0xA14c94Ff5dd3C5c645c9c32c12b512C17579334D",
+    "createdFromOwnerAddress": ""
+  },
+  "transactions": [
+    {
+      "to": "0x581a4ee5D1Fc2A3cCB2c15057839dBCcAA8cc639",
+      "value": "0",
+      "data": "0x03f36415e989981c09efad96eaebf29b0cc60cc1fd35bc447c079aaf16570bab2536e3b1000000000000000000000000000000000000000009284c2a58de64da35229cd7000000000000000000000000581a4ee5d1fc2a3ccb2c15057839dbccaa8cc639",
+      "contractMethod": {
+        "inputs": [
+          {
+            "name": "root",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "totalAllocation",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "distributor",
+            "type": "address",
+            "internalType": "address"
+          }
+        ],
+        "name": "attestClaimRoot",
+        "payable": false
+      },
+      "contractInputsValues": {
+        "root": "0xe989981c09efad96eaebf29b0cc60cc1fd35bc447c079aaf16570bab2536e3b1",
+        "totalAllocation": "2834081802196306582873218263",
+        "distributor": "0x581a4ee5D1Fc2A3cCB2c15057839dBCcAA8cc639"
+      }
+    }
+  ]
+}

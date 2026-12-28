@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "chainId": "8453",
+  "createdAt": 1798465908000,
+  "meta": {
+    "name": "3. release (Base)",
+    "description": "MigrationVault.release: sends all deposited CAP and DACKIE to the Safe on Base. Executable from 2026-12-29 13:47:05 UTC (20:47:05 Vietnam time), reverts before.",
+    "txBuilderVersion": "1.18.0",
+    "createdFromSafeAddress": "0xA14c94Ff5dd3C5c645c9c32c12b512C17579334D",
+    "createdFromOwnerAddress": ""
+  },
+  "transactions": [
+    {
+      "to": "0x581a4ee5D1Fc2A3cCB2c15057839dBCcAA8cc639",
+      "value": "0",
+      "data": "0x86d1a69f",
+      "contractMethod": {
+        "inputs": [],
+        "name": "release",
+        "payable": false
+      },
+      "contractInputsValues": {}
+    }
+  ]
+}

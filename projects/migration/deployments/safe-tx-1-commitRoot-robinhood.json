@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "chainId": "4663",
+  "createdAt": 1798465230000,
+  "meta": {
+    "name": "1. commitRoot (Robinhood Chain)",
+    "description": "MerkleVestingDistributor.commitRoot: 105 leaves, 2,834,081,802.196306582873218263 AGENTOS, claims open 2026-12-31 00:00 UTC. ONE TIME, irreversible.",
+    "txBuilderVersion": "1.18.0",
+    "createdFromSafeAddress": "0xA14c94Ff5dd3C5c645c9c32c12b512C17579334D",
+    "createdFromOwnerAddress": ""
+  },
+  "transactions": [
+    {
+      "to": "0x581a4ee5D1Fc2A3cCB2c15057839dBCcAA8cc639",
+      "value": "0",
+      "data": "0x1708c9ffe989981c09efad96eaebf29b0cc60cc1fd35bc447c079aaf16570bab2536e3b1000000000000000000000000000000000000000009284c2a58de64da35229cd7000000000000000000000000000000000000000000000000000000006b359b0000000000000000000000000006cea2680bbd3bea2094c1b6e8f54211785ca8cc00000000000000000000000000000000000000000000a59684378b149f0e6c4800000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000766b9edc2345a0cb5abd37ce111c84db9f6bf01a5b8c079ff74c5b6f928696cc4fb132571c46dd698d7b9be91c1c459c9d79b31e3cd2791b7a61c84478dc4a77162999198ce52d97e147bd936c6898b93f150ef3e2d4102c673063f3ceeb62d47de41cb1a262d06bebe6279bbb0f6e9c60e9df88b9f9c2d64152a1a807ac92d1564c40b7735369a7ba71eed71d7f2889a5c66081eae9e646ed3d579f09cd41c08c9e2cd9bdb5fe2f1b48cc527ab92fe3b57fffa856e861c25bfcf81a237c6dec4c50ff3ff04051c3a19a9ddad7662dd28faa1b779d9c6e8a52445a5e43d9a571d",
+      "contractMethod": {
+        "inputs": [
+          {
+            "name": "root",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "totalAllocation_",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "claimStart_",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "sampleAccount",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "sampleAllocation",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sampleProof",
+            "type": "bytes32[]",
+            "internalType": "bytes32[]"
+          }
+        ],
+        "name": "commitRoot",
+        "payable": false
+      },
+      "contractInputsValues": {
+        "root": "0xe989981c09efad96eaebf29b0cc60cc1fd35bc447c079aaf16570bab2536e3b1",
+        "totalAllocation_": "2834081802196306582873218263",
+        "claimStart_": "1798675200",
+        "sampleAccount": "0x06cEA2680BBD3bEa2094C1b6E8F54211785ca8CC",
+        "sampleAllocation": "781967008521005302705224",
+        "sampleProof": "[0x66b9edc2345a0cb5abd37ce111c84db9f6bf01a5b8c079ff74c5b6f928696cc4,0xfb132571c46dd698d7b9be91c1c459c9d79b31e3cd2791b7a61c84478dc4a771,0x62999198ce52d97e147bd936c6898b93f150ef3e2d4102c673063f3ceeb62d47,0xde41cb1a262d06bebe6279bbb0f6e9c60e9df88b9f9c2d64152a1a807ac92d15,0x64c40b7735369a7ba71eed71d7f2889a5c66081eae9e646ed3d579f09cd41c08,0xc9e2cd9bdb5fe2f1b48cc527ab92fe3b57fffa856e861c25bfcf81a237c6dec4,0xc50ff3ff04051c3a19a9ddad7662dd28faa1b779d9c6e8a52445a5e43d9a571d]"
+      }
+    }
+  ]
+}
