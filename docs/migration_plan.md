@@ -1,6 +1,8 @@
 # CAP + DACKIE → AGENTOS Migration Plan — v1.0
 
 > **v1.0 Release Specification — 2026-11-17.** Final release label for the specification previously identified as Draft v3.4 in the historical [audit reports](../audits); this relabeling does not represent a new audit. Open decisions 1–4, 6, 7 settled (§9). Rates published and set on-chain on 11-25 with Post #1. Includes **claim deadline 2027-03-31** (unclaimed AGENTOS returns to treasury, decision #8) and on-chain deposit cap (decision #9). On-chain numbers from 2026-11-15, indicative only. All dates UTC.
+>
+> **Updated 2026-12-29:** the ETH from the CAP and DACKIE sale bought AGENTOS for the treasury instead of being added as AGENTOS/WETH liquidity (decision #11).
 
 ---
 
@@ -10,7 +12,7 @@ CAP and DACKIE (Base) merge into **AGENTOS** (Robinhood). One token for all thre
 
 - **Migration window: Nov 25 → Dec 25, 2026 (1 month).** Deposit CAP / DACKIE into `MigrationVault` on Base. Withdraw any time before the deadline.
 - **DACKIE long-lockers** (lock ends after Dec 25) don't deposit. Their locked amount at the snapshot is recorded.
-- After the window, **404AI Labs's Safe Wallet** swaps the released CAP and DACKIE for ETH on Base, bridges the proceeds directly to the Safe on Robinhood, and adds AGENTOS/WETH liquidity (buy wall) **before** claims open.
+- After the window, **404AI Labs's Safe Wallet** swaps the released CAP and DACKIE for ETH on Base, bridges the proceeds directly to the Safe on Robinhood, and buys AGENTOS with them **before** claims open. The AGENTOS bought is held in the treasury (decision #11).
 - **Claims** on Robinhood at fixed rates. **Vesting: 20% at claim, 80% linear over 60 days.**
 - **Claim by 2027-03-31 00:00 UTC** (30 days after vesting ends). After that, claims are closed and unclaimed AGENTOS goes back to treasury.
 - **Budget: 5B AGENTOS (5% supply)** from treasury, refilled by team market buys. **No new AGENTOS minted.**
@@ -35,7 +37,7 @@ CAP and DACKIE (Base) merge into **AGENTOS** (Robinhood). One token for all thre
 New (build + audit before Nov 25):
 - **`MigrationVault`** (Base): `deposit(token, amount, robinhoodRecipient)`, withdraw until deadline, refund if cancelled or not released by 01-08. Tokens are released directly to the Base Safe for sale only after the claim root is committed on Robinhood, attested on Base, and 24h have passed since the attestation. Deposits stop once they would convert to more than approximately 4.20B AGENTOS (the remaining approximately 0.80B of the 5B budget is reserved for long-locks).
 - **`MerkleVestingDistributor`** (Robinhood): holds AGENTOS, pays claims from a Merkle root with vesting. Funded with the full 5B **before the window opens**. Root is locked once committed. Claims close 30 days after vesting ends: until then nobody but the claimants can take committed AGENTOS, after it 404AI Labs's Safe Wallet returns the unclaimed rest to treasury.
-- **404AI Labs's Safe Wallet** (multisig, both chains): owns both contracts and commits and attests the claim root. The Base Safe executes swaps and initiates the bridge; the Robinhood Safe receives the ETH directly, adds liquidity, and holds the LP position.
+- **404AI Labs's Safe Wallet** (multisig, both chains): owns both contracts and commits and attests the claim root. The Base Safe executes swaps and initiates the bridge; the Robinhood Safe receives the ETH directly, buys AGENTOS with it, and holds the AGENTOS bought.
 
 ## 3. Timeline
 
@@ -49,7 +51,7 @@ New (build + audit before Nov 25):
 | **12-25 23:59:59** | **Window closes** |
 | 12-26 → 12-28 | Freeze → publish `tree.csv` (48h review) → commit root on Robinhood |
 | 12-29 | Release to the Base Safe after the 24h attestation delay; Safe swaps CAP + DACKIE |
-| 12-29 → 12-30 | Base Safe bridges ETH directly to the Robinhood Safe, which adds AGENTOS/WETH liquidity |
+| 12-29 → 12-30 | Base Safe bridges ETH directly to the Robinhood Safe, which buys AGENTOS for the treasury (done 12-29) |
 | **12-31** | **Claims open** |
 | **2027-03-01** | Vesting ends (claims open + 60 days) |
 | **2027-03-31 00:00** | **Claim deadline** (vesting end + 30 days). Claims close for good. Unclaimed AGENTOS, vested or not, returns to treasury |
@@ -112,7 +114,7 @@ The old 100% participation estimate is not achievable under the 5B ceiling. The 
    - CAP → VIRTUAL (V2, 1% tax + 0.3% fee) → WETH (Aerodrome).
    - DACKIE → WETH (DackieSwap V3 1% + V2).
 4. **Bridge ETH directly from the Base Safe to the Robinhood Safe** with **Across V5** (test this Safe-to-Safe route with a small amount first). No intermediary wallet receives the CAP, DACKIE, or ETH proceeds.
-5. **Add liquidity from the Robinhood Safe**: single-sided ETH in AGENTOS/WETH, spot → −50% (buy wall). The Robinhood Safe holds the LP position.
+5. **Buy AGENTOS from the Robinhood Safe** with the bridged ETH. The AGENTOS bought is held in the treasury, separate from the claim budget (decision #11).
 6. **Open claims.** Publish every tx hash.
 7. **Close claims** 2027-03-31 00:00 UTC. The Safe sweeps the unclaimed AGENTOS to treasury.
 
@@ -130,13 +132,13 @@ CAP ceiling ~9.2 ETH (all VIRTUAL in the pool). After the sale, CAP falls ~66–
 ## 7. For AGENTOS holders
 
 - **More products, one token.** Capminal and DackieSwap now capture value for AGENTOS. Every product the team runs feeds the same token.
-- **Liquidity first, tokens later.** ETH from the CAP and DACKIE sale is added as an AGENTOS buy wall **before** any claim opens.
+- **Buy first, claims later.** ETH from the CAP and DACKIE sale buys AGENTOS on the market **before** any claim opens.
 - **Vesting.** Migrated AGENTOS unlocks 20% at claim, the remaining 80% linearly over 60 days.
 - **No mint, fixed budget.** Payouts come from the existing treasury, max 5% of supply. Unused and unclaimed tokens go back to treasury (claims close 2027-03-31).
 - **Team buys AGENTOS.** The treasury is refilled with public market buys: real buy pressure, disclosed tx by tx.
 - **More holders.** The CAP and DACKIE communities join AGENTOS (raw count: ~1,250 CAP and ~420 DACKIE wallets with ≥1,000 tokens, vs ~1,450 AGENTOS holders today).
 - **Full team focus.** Dev, marketing and liquidity go to one token on Robinhood instead of three.
-- **Sale proceeds fund AGENTOS liquidity.** The Safe adds the ETH proceeds from swapping CAP and DACKIE. Existing locked LP positions, including CAP/VIRTUAL LP locked until 2035, are not moved or unlocked.
+- **Sale proceeds buy AGENTOS.** The Safe swaps the ETH proceeds from CAP and DACKIE to AGENTOS and holds it in the treasury. Existing locked LP positions, including CAP/VIRTUAL LP locked until 2035, are not moved or unlocked.
 
 ## 8. Admin before the window opens
 
@@ -165,7 +167,7 @@ Comms: Post #1 (11-25, with rates **and the 2027-03-31 claim deadline**), Post #
 | **DACKIE sale takes WETH from long-lock LPs** (99.8% of the V3 pool is DackieLPVault, ~96% locked) | Accepted, no compensation (decision #3) |
 | Holders sell before settlement | Clear comms. One atomic sale tx per token with min-output |
 | MEV | Private RPC, min-output, one tx per token |
-| AGENTOS sell pressure | Vesting + buy wall + team buys |
+| AGENTOS sell pressure | Vesting + market buy with the sale proceeds + team buys |
 | Holiday window (Christmas) | Reminders, direct outreach to large holders |
 | Leaked keys | Blocklist + manual path |
 | **Locked sCAP without the CAPU to unlock it** (2026-11-16): 16 wallets, **~28.04M CAP** (top 3: 9.53M, 9.33M, 5.05M). They miss 62.6 CAPU, mint is paused, and only ~55.6 CAPU sit in pools (WETH/CAPU 36.6, CAPU/CAP 4.8, other 14.2). List: `docs/data/scap-locked-without-capu-2026-11-16.csv` | Contact. Optional ScapStaking upgrade (decision #5) |
@@ -185,3 +187,7 @@ Decisions (2026-11-17):
 8. Unclaimed AGENTOS: **returns to treasury after a claim deadline** = vesting end + 30 days (2027-03-31 00:00 UTC). Fixed in the contract, the team cannot bring it closer. Replaces "claimable for ever".
 9. Budget protection: **on-chain deposit cap of 4.20B AGENTOS** in the vault, reserving approximately 0.80B of the 5B budget for long-locks instead of relying on daily monitoring and `pause()`.
 10. Trust model: 404AI Labs's Safe Wallet is trusted. **No independent guardian**, no on-chain cross-chain proof (public attestation + 24h delay only).
+
+Decisions (2026-12-29):
+
+11. Use of the sale proceeds: **buy AGENTOS on the market and hold it in the treasury**, instead of adding single-sided AGENTOS/WETH liquidity. Executed on 2026-12-29: 2.0107 ETH → 824,869,281.60 AGENTOS ([transaction](https://robinhoodchain.blockscout.com/tx/0x1db6d585125b35015f20cd034f73d62448a0206fa6a8cc2b17cde7ab6ecdb185)). Claims are not affected: they are funded separately in the distributor.
